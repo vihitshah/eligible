@@ -1,0 +1,426 @@
+{
+  "profile": "UCLA CS freshman, class of 2030, F-1",
+  "count": 20,
+  "entries": [
+    {
+      "id": "jane-street-fttp-new-york",
+      "organization": "Jane Street",
+      "program": "FTTP (New York)",
+      "type": "early_insight",
+      "official_url": "https://www.janestreet.com/join-jane-street/programs-and-events/fttp/",
+      "status": "open",
+      "fields": {
+        "deadline": "2027-01-31 23:59 ET",
+        "eligibility": "First-year undergraduates planning STEM major; apply to nearest location only",
+        "authorization": "not_stated"
+      },
+      "evidence": {
+        "eligibility": "First-year undergraduates planning STEM major; apply to nearest location only",
+        "notes": "Mar 21-25 2027 NYC; travel/meals/housing covered; application: https://janestreet.com/apply-fttp-nyc/"
+      },
+      "expected_verdict_for_profile": "unclear",
+      "label_reason": "First-year STEM, open; authorization not stated so CPT question remains.",
+      "labeled_at": "2026-12-30",
+      "source_last_verified": "2026-12-30"
+    },
+    {
+      "id": "jane-street-bridge-new-york",
+      "organization": "Jane Street",
+      "program": "Bridge (New York)",
+      "type": "early_insight",
+      "official_url": "https://www.janestreet.com/join-jane-street/programs-and-events/bridge/",
+      "status": "open",
+      "fields": {
+        "deadline": "2027-02-21 23:59 ET",
+        "eligibility": "NYC application says first-year undergraduates (program page says first/second-year; discrepancy flagged)",
+        "authorization": "not_stated"
+      },
+      "evidence": {
+        "eligibility": "NYC application says first-year undergraduates (program page says first/second-year; discrepancy flagged)",
+        "notes": "Apr 8-10 2027 NYC; travel/meals/housing covered"
+      },
+      "expected_verdict_for_profile": "unclear",
+      "label_reason": "First-year per NYC application; authorization not stated.",
+      "labeled_at": "2026-12-30",
+      "source_last_verified": "2026-12-30"
+    },
+    {
+      "id": "citadel-discover-citadel-us",
+      "organization": "Citadel",
+      "program": "Discover Citadel (US)",
+      "type": "early_insight",
+      "official_url": "https://www.citadel.com/careers/programs-and-events/discover-citadel/apply/",
+      "status": "open",
+      "fields": {
+        "deadline": "2027-03-05 (timezone not stated)",
+        "eligibility": "First/second-year; graduation Dec 2028-Jun 2030; GPA on resume; US/Canada university",
+        "authorization": "not_stated"
+      },
+      "evidence": {
+        "eligibility": "First/second-year; graduation Dec 2028-Jun 2030; GPA on resume; US/Canada university",
+        "notes": "Early Apr 2027 NYC two-day event; airfare/hotel/meals covered"
+      },
+      "expected_verdict_for_profile": "unclear",
+      "label_reason": "Grad window Dec 2028-Jun 2030 includes 2030; authorization not stated.",
+      "labeled_at": "2026-12-30",
+      "source_last_verified": "2026-12-30"
+    },
+    {
+      "id": "optiver-futurefocus-quants-chicago",
+      "organization": "Optiver",
+      "program": "FutureFocus Quants (Chicago)",
+      "type": "early_insight",
+      "official_url": "https://www.optiver.com/join-us/jobs/8843445002/?gh_jid=8843445002",
+      "status": "open",
+      "fields": {
+        "deadline": "not_stated",
+        "eligibility": "STEM bachelor's graduating Dec 2028-Jun 2030",
+        "authorization": "not_stated"
+      },
+      "evidence": {
+        "eligibility": "STEM bachelor's graduating Dec 2028-Jun 2030",
+        "notes": "Five-day Chicago sessions Mar-Apr 2027; travel/accommodation covered"
+      },
+      "expected_verdict_for_profile": "unclear",
+      "label_reason": "Grad window includes 2030; authorization/deadline not stated.",
+      "labeled_at": "2026-12-30",
+      "source_last_verified": "2026-12-30"
+    },
+    {
+      "id": "optiver-futurefocus-tech-chicago",
+      "organization": "Optiver",
+      "program": "FutureFocus Tech (Chicago)",
+      "type": "early_insight",
+      "official_url": "https://www.optiver.com/join-us/jobs/technology/chicago/futurefocus-tech-2027",
+      "status": "open_ineligible_2030",
+      "fields": {
+        "deadline": "not_stated",
+        "eligibility": "CS bachelor's graduating Dec 2028-Jun 2029 (excludes Jun 2030)",
+        "authorization": "not_stated"
+      },
+      "evidence": {
+        "eligibility": "CS bachelor's graduating Dec 2028-Jun 2029 (excludes Jun 2030)",
+        "notes": "Correction: Tech track excludes current freshmen graduating 2030"
+      },
+      "expected_verdict_for_profile": "ineligible",
+      "label_reason": "Grad window ends Jun 2029, excludes 2030.",
+      "labeled_at": "2026-12-30",
+      "source_last_verified": "2026-12-30"
+    },
+    {
+      "id": "drw-discover-drw-trading/technology-chicago",
+      "organization": "DRW",
+      "program": "Discover DRW Trading/Technology (Chicago)",
+      "type": "early_insight",
+      "official_url": "https://www.drw.com/work-at-drw/listings/discover-drw-technology-3671774",
+      "status": "open_ineligible_2030",
+      "fields": {
+        "deadline": "2027-01-22 (timezone not stated)",
+        "eligibility": "Graduation Dec 2028-Jun 2029; US university (excludes Jun 2030)",
+        "authorization": "not_stated"
+      },
+      "evidence": {
+        "eligibility": "Graduation Dec 2028-Jun 2029; US university (excludes Jun 2030)",
+        "notes": "Correction: not open to 2030 freshmen despite early-insight framing"
+      },
+      "expected_verdict_for_profile": "ineligible",
+      "label_reason": "Grad window Dec 2028-Jun 2029 excludes 2030.",
+      "labeled_at": "2026-12-30",
+      "source_last_verified": "2026-12-30"
+    },
+    {
+      "id": "goldman-sachs-possibilities-series",
+      "organization": "Goldman Sachs",
+      "program": "Possibilities Series",
+      "type": "early_insight",
+      "official_url": "https://www.goldmansachs.com/careers/students/programs-and-internships/americas/possibilities-series",
+      "status": "watch",
+      "fields": {
+        "deadline": "not_stated_2027",
+        "eligibility": "First-year students",
+        "authorization": "not_stated"
+      },
+      "evidence": {
+        "eligibility": "First-year students",
+        "notes": "Official page still shows Spring 2026; no 2027 window yet"
+      },
+      "expected_verdict_for_profile": "unclear",
+      "label_reason": "First-year program but 2027 window not open/stated.",
+      "labeled_at": "2026-12-30",
+      "source_last_verified": "2026-12-30"
+    },
+    {
+      "id": "citi-freshman-discovery",
+      "organization": "Citi",
+      "program": "Freshman Discovery",
+      "type": "early_insight",
+      "official_url": "https://jobs.citi.com/early-career-programs-pre-internships",
+      "status": "watch",
+      "fields": {
+        "deadline": "Applications late Mar/early Apr; program May",
+        "eligibility": "All first-year students in four-year US bachelor's, any major",
+        "authorization": "not_stated"
+      },
+      "evidence": {
+        "eligibility": "All first-year students in four-year US bachelor's, any major",
+        "notes": "US virtual three days"
+      },
+      "expected_verdict_for_profile": "unclear",
+      "label_reason": "First-year, watch window; authorization not stated.",
+      "labeled_at": "2026-12-30",
+      "source_last_verified": "2026-12-30"
+    },
+    {
+      "id": "jpmorganchase-freshman-focus",
+      "organization": "JPMorganChase",
+      "program": "Freshman Focus",
+      "type": "early_insight",
+      "official_url": "",
+      "status": "unverified",
+      "fields": {
+        "deadline": "",
+        "eligibility": "",
+        "authorization": "not_stated"
+      },
+      "evidence": {
+        "eligibility": "",
+        "notes": "No Freshman Focus page found on official site; keep out of verified catalog"
+      },
+      "expected_verdict_for_profile": "ineligible",
+      "label_reason": "Unverified on official site; not listable as open.",
+      "labeled_at": "2026-12-30",
+      "source_last_verified": "2026-12-30"
+    },
+    {
+      "id": "bloomberg-first-year-insights",
+      "organization": "Bloomberg",
+      "program": "First-Year Insights",
+      "type": "early_insight",
+      "official_url": "",
+      "status": "unverified",
+      "fields": {
+        "deadline": "",
+        "eligibility": "",
+        "authorization": "unverified"
+      },
+      "evidence": {
+        "eligibility": "",
+        "notes": "Official page could not be confirmed; keep out of verified catalog"
+      },
+      "expected_verdict_for_profile": "ineligible",
+      "label_reason": "Unverified official page; not listable as open.",
+      "labeled_at": "2026-12-30",
+      "source_last_verified": "2026-12-30"
+    },
+    {
+      "id": "bain-consulting-kickstart",
+      "organization": "Bain",
+      "program": "Consulting Kickstart",
+      "type": "early_insight",
+      "official_url": "https://www.bain.com/ja/careers/work-with-us/internships-programs/consulting-kickstart/",
+      "status": "closed_watch_2027",
+      "fields": {
+        "deadline": "not_stated",
+        "eligibility": "Second-year (sophomore) undergraduates US/Canada",
+        "authorization": "not_stated"
+      },
+      "evidence": {
+        "eligibility": "Second-year (sophomore) undergraduates US/Canada",
+        "notes": "Correction: sophomore not freshman; 2026 applications closed"
+      },
+      "expected_verdict_for_profile": "ineligible",
+      "label_reason": "Sophomore-only; profile is freshman.",
+      "labeled_at": "2026-12-30",
+      "source_last_verified": "2026-12-30"
+    },
+    {
+      "id": "deloitte-discovery",
+      "organization": "Deloitte",
+      "program": "Discovery",
+      "type": "early_insight",
+      "official_url": "https://www.deloitte.com/us/en/careers/student-careers.html",
+      "status": "unverified",
+      "fields": {
+        "deadline": "",
+        "eligibility": "",
+        "authorization": "not_stated"
+      },
+      "evidence": {
+        "eligibility": "",
+        "notes": "No current official Discovery page; only expired Summer 2025 postings"
+      },
+      "expected_verdict_for_profile": "ineligible",
+      "label_reason": "No current official program page.",
+      "labeled_at": "2026-12-30",
+      "source_last_verified": "2026-12-30"
+    },
+    {
+      "id": "microsoft-explore",
+      "organization": "Microsoft",
+      "program": "Explore",
+      "type": "internship",
+      "official_url": "https://careers.microsoft.com/v2/global/en/exploremicrosoft",
+      "status": "watch",
+      "fields": {
+        "deadline": "not_stated",
+        "eligibility": "First/second-year CS/CE/IT/DS/EE/Cybersecurity",
+        "authorization": "not_stated"
+      },
+      "evidence": {
+        "eligibility": "First/second-year CS/CE/IT/DS/EE/Cybersecurity",
+        "notes": "Program page live; no first-year application posting verified"
+      },
+      "expected_verdict_for_profile": "unclear",
+      "label_reason": "First/second-year program; no live first-year posting verified.",
+      "labeled_at": "2026-12-30",
+      "source_last_verified": "2026-12-30"
+    },
+    {
+      "id": "two-sigma-first-year-swe",
+      "organization": "Two Sigma",
+      "program": "First-Year SWE",
+      "type": "internship",
+      "official_url": "https://www.twosigma.com/careers/internships/",
+      "status": "unverified",
+      "fields": {
+        "deadline": "not_stated",
+        "eligibility": "No first-year posting; engineering internships accept entering junior/senior, masters, PhDs",
+        "authorization": "not_stated"
+      },
+      "evidence": {
+        "eligibility": "No first-year posting; engineering internships accept entering junior/senior, masters, PhDs",
+        "notes": "Do not present as freshman opportunity"
+      },
+      "expected_verdict_for_profile": "ineligible",
+      "label_reason": "No first-year posting; engineering internships target junior/senior+.",
+      "labeled_at": "2026-12-30",
+      "source_last_verified": "2026-12-30"
+    },
+    {
+      "id": "nvidia-ignite",
+      "organization": "NVIDIA",
+      "program": "Ignite",
+      "type": "internship",
+      "official_url": "https://jobs.nvidia.com/careers/job/893397948510",
+      "status": "closed",
+      "fields": {
+        "deadline": "2026-10-05 to 2026-10-18",
+        "eligibility": "First-year class of 2030 or second-year class of 2029; CE/CS/EE/Math",
+        "authorization": "not_stated"
+      },
+      "evidence": {
+        "eligibility": "First-year class of 2030 or second-year class of 2029; CE/CS/EE/Math",
+        "notes": "12-week Santa Clara; closed for 2027 cycle"
+      },
+      "expected_verdict_for_profile": "ineligible",
+      "label_reason": "Closed Oct 2026 for 2027 cycle.",
+      "labeled_at": "2026-12-30",
+      "source_last_verified": "2026-12-30"
+    },
+    {
+      "id": "google-summer-of-code-2027",
+      "organization": "Google",
+      "program": "Summer of Code 2027",
+      "type": "open_source",
+      "official_url": "https://summerofcode.withgoogle.com/programs/2027",
+      "status": "watch",
+      "fields": {
+        "deadline": "Proposals 2027-03-15 to 2027-03-30 America/Los_Angeles",
+        "eligibility": "18+; student or open-source beginner",
+        "authorization": "eligible to work in country of residence (CPT not mentioned; DSO check needed)"
+      },
+      "evidence": {
+        "eligibility": "18+; student or open-source beginner",
+        "notes": "Orgs announced 2027-02-18"
+      },
+      "expected_verdict_for_profile": "unclear",
+      "label_reason": "Open to students; work-in-residence language needs DSO check.",
+      "labeled_at": "2026-12-30",
+      "source_last_verified": "2026-12-30"
+    },
+    {
+      "id": "crowdstrike-privacy-launch-intern-summer-2027",
+      "organization": "CrowdStrike",
+      "program": "Privacy Launch Intern Summer 2027",
+      "type": "internship",
+      "official_url": "https://crowdstrike.wd5.myworkdayjobs.com/crowdstrikecareers",
+      "status": "open_listing_verified",
+      "fields": {
+        "deadline": "unverified",
+        "eligibility": "unverified_on_official_page",
+        "authorization": "unverified"
+      },
+      "evidence": {
+        "eligibility": "unverified_on_official_page",
+        "notes": "Req R30580 listed on official Workday board; direct detail URL/deadline/eligibility need live-browser check"
+      },
+      "expected_verdict_for_profile": "unclear",
+      "label_reason": "Listing open; eligibility/authorization unverified on official detail page.",
+      "labeled_at": "2026-12-30",
+      "source_last_verified": "2026-12-30"
+    },
+    {
+      "id": "ramp-software-engineering-intern-backend",
+      "organization": "Ramp",
+      "program": "Software Engineering Intern Backend",
+      "type": "internship",
+      "official_url": "https://jobs.ashbyhq.com/ramp/acf6b28d-767f-483f-8ff2-114620cd7e04",
+      "status": "open",
+      "fields": {
+        "deadline": "not_stated",
+        "eligibility": "BS or higher CS/related graduating Dec 2027 or later",
+        "authorization": "not_stated"
+      },
+      "evidence": {
+        "eligibility": "BS or higher CS/related graduating Dec 2027 or later",
+        "notes": "NYC; 12/16-week co-op"
+      },
+      "expected_verdict_for_profile": "unclear",
+      "label_reason": "Grad Dec 2027 or later includes 2030; CPT confirmation needed.",
+      "labeled_at": "2026-12-30",
+      "source_last_verified": "2026-12-30"
+    },
+    {
+      "id": "meta-meta-university",
+      "organization": "Meta",
+      "program": "Meta University",
+      "type": "internship",
+      "official_url": "https://www.metacareers.com/careerprograms/students",
+      "status": "no_current_posting",
+      "fields": {
+        "deadline": "",
+        "eligibility": "",
+        "authorization": "not_stated"
+      },
+      "evidence": {
+        "eligibility": "",
+        "notes": "No official current program page; ended claim unverified officially"
+      },
+      "expected_verdict_for_profile": "ineligible",
+      "label_reason": "No current official posting.",
+      "labeled_at": "2026-12-30",
+      "source_last_verified": "2026-12-30"
+    },
+    {
+      "id": "google-step",
+      "organization": "Google",
+      "program": "STEP",
+      "type": "internship",
+      "official_url": "",
+      "status": "no_2027_posting",
+      "fields": {
+        "deadline": "",
+        "eligibility": "",
+        "authorization": "not_stated"
+      },
+      "evidence": {
+        "eligibility": "",
+        "notes": "No STEP Summer 2027 posting on official careers search"
+      },
+      "expected_verdict_for_profile": "ineligible",
+      "label_reason": "No 2027 STEP posting.",
+      "labeled_at": "2026-12-30",
+      "source_last_verified": "2026-12-30"
+    }
+  ]
+}

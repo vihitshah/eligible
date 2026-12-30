@@ -1,0 +1,113 @@
+import sys
+import unittest
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from eligible.catalog import filter_catalog, load_catalog
+from eligible.deadlines import parse_deadline, upcoming_deadlines
+from eligible.models import StudentProfile, VerdictStatus
+from eligible.rules import classify_authorization_language, evaluate
+
+PROFILE = StudentProfile(
+    school="UCLA", major="Computer Science", graduation_year=2030,
+    graduation_month=6, class_year="freshman", visa="F-1")
+
+
+def find(catalog, org, program_part):
+    return next(o for o in catalog
+                if o.organization == org and program_part in o.program)
+
+
+class CatalogTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.catalog = load_catalog()
+
+    def test_catalog_loads_with_verified_dates(self):
+        self.assertGreaterEqual(len(self.catalog), 20)
+        self.assertTrue(all(o.last_verified for o in self.catalog))
+
+    def test_open_early_insight_filter(self):
+        open_insights = filter_catalog(
+            self.catalog, type="early_insight", status="open")
+        names = {o.program for o in open_insights}
+        self.assertTrue(any("FTTP" in n for n in names))
+
+    def test_fttp_unclear_not_guessed_no_cpt(self):
+        fttp = find(self.catalog, "Jane Street", "FTTP")
+        verdict = evaluate(PROFILE, fttp)
+        # Authorization not stated -> UNCLEAR with a question, never a
+        # silent "no CPT needed".
+        self.assertEqual(verdict.status, VerdictStatus.UNCLEAR)
+        self.assertTrue(verdict.questions_to_ask)
+
+    def test_drw_ineligible_for_2030(self):
+        drw = find(self.catalog, "DRW", "Discover DRW")
+        self.assertEqual(evaluate(PROFILE, drw).status,
+                         VerdictStatus.INELIGIBLE)
+
+    def test_bain_sophomore_only(self):
+        bain = find(self.catalog, "Bain", "Kickstart")
+        self.assertEqual(evaluate(PROFILE, bain).status,
+                         VerdictStatus.INELIGIBLE)
+
+    def test_ramp_graduation_window_ok_but_cpt_question(self):
+        ramp = find(self.catalog, "Ramp", "Backend")
+        verdict = evaluate(PROFILE, ramp)
+        self.assertEqual(verdict.status, VerdictStatus.UNCLEAR)
+        self.assertTrue(any("CPT" in q for q in verdict.questions_to_ask))
+
+    def test_deadlines_sorted(self):
+        upcoming = upcoming_deadlines(self.catalog, today=date(2026, 12, 30))
+        dates = [d for d, _ in upcoming]
+        self.assertEqual(dates, sorted(dates))
+        self.assertEqual(dates[0], date(2027, 1, 22))  # DRW, soonest open
+
+    def test_parse_deadline(self):
+        self.assertEqual(parse_deadline("2027-01-31 23:59 ET"),
+                         date(2027, 1, 31))
+        self.assertIsNone(parse_deadline("not_stated"))
+
+
+class TaxonomyTests(unittest.TestCase):
+    def test_citizenship_hard_stop(self):
+        flag, _ = classify_authorization_language(
+            "Applicants must be a U.S. citizen.")
+        self.assertEqual(flag, "citizenship_required")
+
+    def test_no_sponsorship_is_unclear(self):
+        flag, _ = classify_authorization_language(
+            "We do not sponsor visas for this role.")
+        self.assertEqual(flag, "unclear")
+
+    def test_silence_is_not_stated(self):
+        flag, _ = classify_authorization_language("Join our summer program!")
+        self.assertEqual(flag, "not_stated")
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class GoldenSetTests(unittest.TestCase):
+    def test_golden_has_20_labeled_entries(self):
+        from eligible.eval import load_golden, verdict_distribution
+        golden = load_golden()
+        self.assertEqual(golden["count"], 20)
+        self.assertTrue(all(e["label_reason"] for e in golden["entries"]))
+        dist = verdict_distribution(golden)
+        self.assertEqual(dist["unclear"] + dist["ineligible"], 20)
+
+    def test_rules_agree_with_golden_labels(self):
+        from eligible.eval import load_golden, score_verdicts
+        golden = load_golden()
+        catalog = load_catalog()
+        predicted = {}
+        for entry in golden["entries"]:
+            opp = next(o for o in catalog if o.organization == entry["organization"] and o.program == entry["program"])
+            predicted[entry["id"]] = evaluate(PROFILE, opp).status.value
+        result = score_verdicts(predicted, golden)
+        self.assertEqual(result["accuracy"], 1.0)
+        self.assertEqual(result["false_eligible"], 0)
