@@ -178,3 +178,34 @@ class ClassYearContextTests(unittest.TestCase):
         text = "Sophomores graduating June 2029."
         self.assertEqual(extract_baseline(text).class_years.value,
                          "Sophomores")
+
+
+class ProviderTests(unittest.TestCase):
+    def test_anthropic_callable_with_fake_client(self):
+        import json as _json
+        from eligible.extraction import FIELDS, extract_with_llm
+        from eligible.providers import anthropic_llm
+
+        payload = {name: {"value": None, "evidence": "", "confidence": 1.0}
+                   for name in FIELDS}
+
+        class Block:
+            type = "text"
+            text = _json.dumps(payload)
+
+        class FakeMessages:
+            def create(self, **kwargs):
+                assert kwargs["model"]
+                return type("Msg", (), {"content": [Block()]})()
+
+        fake = type("Client", (), {"messages": FakeMessages()})()
+        result = extract_with_llm("A posting.", anthropic_llm(client=fake))
+        self.assertIsNone(result.deadline.value)
+
+    def test_missing_api_key_raises_clear_error(self):
+        import os
+        from unittest.mock import patch
+        from eligible.providers import anthropic_llm
+        with patch.dict(os.environ, {}, clear=True):
+            with self.assertRaises(RuntimeError):
+                anthropic_llm()
