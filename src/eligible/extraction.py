@@ -75,8 +75,13 @@ def extract_baseline(text: str) -> ExtractedPosting:
             r"(?:\s*[-–]\s*(?:dec(?:ember)?|jun(?:e)?)\s+\d{4}|\s+or later)?",
             text),
         class_years=_find(
-            r"(?:first|second|third|fourth)[- ]year|freshm[ae]n|sophomore|"
-            r"junior|senior", text, confidence=0.8),
+            # Class year needs student context: bare "first year" also
+            # matches marketing copy ("grows revenue in their first year",
+            # Ramp posting, 2026-12-31) — a false positive we caught live.
+            r"(?:first|second|third|fourth)[- ]year\s+"
+            r"(?:students?|undergraduates?|undergrads?)|"
+            r"freshm[ae]n|sophomores?|juniors?|seniors?\s+students?",
+            text, confidence=0.8),
         authorization_language=_find(
             r"[^.\n]*(?:u\.?s\.? citizen|security clearance|"
             r"permanent work authorization|do(?:es)? not sponsor|"

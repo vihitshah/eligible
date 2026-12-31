@@ -159,3 +159,22 @@ class ExtractionTests(unittest.TestCase):
         result = extract_with_llm(
             self.SAMPLE, lambda prompt, text: _json.dumps(payload))
         self.assertEqual(result.deadline.value, "March 15, 2027")
+
+
+class ClassYearContextTests(unittest.TestCase):
+    def test_marketing_first_year_is_not_class_year(self):
+        from eligible.extraction import extract_baseline
+        text = "The median customer grows revenue 16% in their first year."
+        self.assertIsNone(extract_baseline(text).class_years.value)
+
+    def test_first_year_students_matches(self):
+        from eligible.extraction import extract_baseline
+        text = "Open to first-year students in STEM."
+        self.assertEqual(extract_baseline(text).class_years.value,
+                         "first-year students")
+
+    def test_plural_sophomores_evidence_whole(self):
+        from eligible.extraction import extract_baseline
+        text = "Sophomores graduating June 2029."
+        self.assertEqual(extract_baseline(text).class_years.value,
+                         "Sophomores")
