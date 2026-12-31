@@ -7,6 +7,7 @@ from pathlib import Path
 from .catalog import filter_catalog, load_catalog
 from .deadlines import upcoming_deadlines
 from .models import StudentProfile
+from .extraction import FIELDS, extract_baseline
 from .rules import evaluate
 
 
@@ -30,6 +31,9 @@ def main() -> None:
 
     sub.add_parser("deadlines", help="Upcoming deadlines, soonest first")
 
+    p_extract = sub.add_parser("extract", help="Baseline-extract a posting text file")
+    p_extract.add_argument("posting", help="Path to posting .txt")
+
     p_check = sub.add_parser("check", help="Evaluate catalog vs a profile")
     p_check.add_argument("profile", help="Path to profile JSON")
 
@@ -45,6 +49,13 @@ def main() -> None:
     elif args.command == "deadlines":
         for d, opp in upcoming_deadlines(catalog):
             print(f"{d.isoformat()}  {opp.organization} — {opp.program}")
+    elif args.command == "extract":
+        result = extract_baseline(Path(args.posting).read_text())
+        for name in FIELDS:
+            f = getattr(result, name)
+            print(f"{name}: {f.value!r} (confidence {f.confidence})")
+            if f.evidence:
+                print(f"  evidence: {f.evidence!r}")
     elif args.command == "check":
         data = json.loads(Path(args.profile).read_text())
         profile = StudentProfile(**data)

@@ -111,3 +111,51 @@ class GoldenSetTests(unittest.TestCase):
         result = score_verdicts(predicted, golden)
         self.assertEqual(result["accuracy"], 1.0)
         self.assertEqual(result["false_eligible"], 0)
+
+
+class ExtractionTests(unittest.TestCase):
+    SAMPLE = (
+        "Backend Intern. Currently pursuing a B.S. in Computer Science, "
+        "graduating December 2027 or later. Applicants must be authorized "
+        "to work in the United States. Application deadline: March 15, 2027.")
+
+    def test_baseline_extracts_eligibility_fields(self):
+        from eligible.extraction import extract_baseline
+        result = extract_baseline(self.SAMPLE)
+        self.assertIn("2027", result.graduation_window.value)
+        self.assertIn("authorized to work",
+                      result.authorization_language.value)
+        self.assertIn("March 15, 2027", result.deadline.value)
+        # Evidence must be exact quotes.
+        for f in (result.deadline, result.graduation_window,
+                  result.authorization_language):
+            self.assertIn(f.evidence, self.SAMPLE)
+
+    def test_baseline_abstains_on_silence(self):
+        from eligible.extraction import extract_baseline
+        result = extract_baseline("Join our fun summer program!")
+        self.assertIsNone(result.authorization_language.value)
+        self.assertIsNone(result.deadline.value)
+
+    def test_llm_response_validation_rejects_hallucinated_evidence(self):
+        import json as _json
+        from eligible.extraction import FIELDS, parse_llm_response
+        payload = {name: {"value": None, "evidence": "", "confidence": 1.0}
+                   for name in FIELDS}
+        payload["deadline"] = {"value": "March 15, 2027",
+                               "evidence": "not in the posting",
+                               "confidence": 0.9}
+        with self.assertRaises(ValueError):
+            parse_llm_response(_json.dumps(payload), self.SAMPLE)
+
+    def test_llm_response_accepts_exact_evidence(self):
+        import json as _json
+        from eligible.extraction import FIELDS, extract_with_llm
+        payload = {name: {"value": None, "evidence": "", "confidence": 1.0}
+                   for name in FIELDS}
+        payload["deadline"] = {"value": "March 15, 2027",
+                               "evidence": "March 15, 2027",
+                               "confidence": 0.95}
+        result = extract_with_llm(
+            self.SAMPLE, lambda prompt, text: _json.dumps(payload))
+        self.assertEqual(result.deadline.value, "March 15, 2027")
