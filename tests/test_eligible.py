@@ -138,6 +138,24 @@ class GoldenSetTests(unittest.TestCase):
         self.assertEqual(result["accuracy"], 1.0)
         self.assertEqual(result["false_eligible"], 0)
 
+    def test_authorization_extraction_scoring(self):
+        from eligible.eval import load_golden, score_authorization_extraction
+        from eligible.extraction import extract_baseline
+        result = score_authorization_extraction(load_golden(),
+                                                extract_baseline)
+        self.assertEqual(result["n"], 32)
+        self.assertEqual(result["false_cpt"], 0)
+        self.assertGreater(result["accuracy"], 0.5)
+
+    def test_authorization_scoring_records_errors(self):
+        from eligible.eval import load_golden, score_authorization_extraction
+        def boom(text):
+            raise ValueError("bad llm response")
+        result = score_authorization_extraction(load_golden(), boom)
+        self.assertEqual(result["accuracy"], 0)
+        self.assertTrue(all(r["predicted"] == "error"
+                            for r in result["rows"]))
+
 
 class ExtractionTests(unittest.TestCase):
     SAMPLE = (
@@ -185,6 +203,17 @@ class ExtractionTests(unittest.TestCase):
         result = extract_with_llm(
             self.SAMPLE, lambda prompt, text: _json.dumps(payload))
         self.assertEqual(result.deadline.value, "March 15, 2027")
+
+    def test_llm_malformed_json_retries_once(self):
+        import json as _json
+        from eligible.extraction import FIELDS, extract_with_llm
+        payload = {name: {"value": None, "evidence": "", "confidence": 1.0}
+                   for name in FIELDS}
+        responses = iter(["{not json", "```json\n"
+                          + _json.dumps(payload)[:-1] + ",}\n```"])
+        result = extract_with_llm(
+            self.SAMPLE, lambda prompt, text: next(responses))
+        self.assertIsNone(result.deadline.value)
 
 
 class ClassYearContextTests(unittest.TestCase):

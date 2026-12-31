@@ -59,6 +59,31 @@ def _find(pattern: str, text: str, confidence: float = 0.9) -> ExtractedField:
     return ExtractedField(evidence, evidence, confidence)
 
 
+def _authorization(text: str) -> ExtractedField:
+    """Pick the most decisive authorization sentence, not merely first.
+
+    Preference Model says "authorized to work" before "F-1 students on
+    CPT are welcome"; first-match extraction loses the CPT signal.
+    """
+    protected = text.replace("U.S.", "U<dot>S<dot>")
+    sentences = [s.strip().replace("<dot>", ".")
+                 for s in re.split(r"(?<=[.!?])\s+|\n+", protected)
+                 if s.strip()]
+    patterns = [
+        r"u\.?s\.? citizens?|green card|permanent residents?|"
+        r"security clearance|u\.?s\.? persons?|itar|export.control|"
+        r"do not offer.*(?:cpt|opt)",
+        r"\bcpt\b|curricular practical training",
+        r"do(?:es)? not sponsor|will not sponsor|require sponsorship|"
+        r"authorized to work|permanent work authorization",
+    ]
+    for pattern in patterns:
+        for sentence in sentences:
+            if re.search(pattern, sentence, re.I):
+                return ExtractedField(sentence, sentence, 0.9)
+    return _missing()
+
+
 def extract_baseline(text: str) -> ExtractedPosting:
     """Regex baseline. Organization/program/location are left to the LLM
     or user input; the eligibility-critical fields are extracted here."""
@@ -82,20 +107,30 @@ def extract_baseline(text: str) -> ExtractedPosting:
             r"(?:students?|undergraduates?|undergrads?)|"
             r"freshm[ae]n|sophomores?|juniors?|seniors?\s+students?",
             text, confidence=0.8),
-        authorization_language=_find(
-            r"[^.\n]*(?:u\.?s\.? citizen|security clearance|"
-            r"permanent work authorization|do(?:es)? not sponsor|"
-            r"will not sponsor|authorized to work|require sponsorship|"
-            r"curricular practical training|\bcpt\b)[^.\n]*",
-            text),
+        authorization_language=_authorization(text),
         location=_missing(),
     )
+
+
+def _loads_llm_json(raw: str) -> dict:
+    """Parse LLM JSON, tolerating fences/prose and trailing commas."""
+    text = raw.strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
+    start, end = text.find("{"), text.rfind("}")
+    if start >= 0 and end > start:
+        text = text[start:end + 1]
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        repaired = re.sub(r",\s*([}\]])", r"\1", text)
+        return json.loads(repaired)
 
 
 def parse_llm_response(raw: str, source_text: str) -> ExtractedPosting:
     """Validate LLM JSON. Raises ValueError on contract violations,
     including evidence that is not an exact quote from the posting."""
-    data = json.loads(raw)
+    data = _loads_llm_json(raw)
     fields: dict[str, ExtractedField] = {}
     for name in FIELDS:
         if name not in data:
@@ -119,4 +154,16 @@ def extract_with_llm(
 ) -> ExtractedPosting:
     """llm(prompt, text) -> JSON string. Provider wiring is the caller's
     job, so tests can pass a fake and no API key lives in this module."""
-    return parse_llm_response(llm(EXTRACTION_PROMPT, text), text)
+    prompt = EXTRACTION_PROMPT
+    for attempt in range(3):
+        try:
+            return parse_llm_response(llm(prompt, text), text)
+        except (json.JSONDecodeError, ValueError) as exc:
+            if attempt == 2:
+                raise
+            prompt = (
+                EXTRACTION_PROMPT
+                + f"\nYour previous response was invalid ({exc}). "
+                  "Return one valid JSON object only: double-quoted keys, "
+                  "no trailing commas, no markdown fences. Null values "
+                  "must have empty evidence.")

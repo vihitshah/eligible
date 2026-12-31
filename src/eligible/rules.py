@@ -19,6 +19,8 @@ AUTHORIZATION_TAXONOMY: list[tuple[str, str, str]] = [
      r"(?:visa sponsorship,? )?(?:cpt|opt)|"
      r"unable to provide employment sponsorship to students on f-1",
      "citizenship_required", "Hard ineligible for F-1 students."),
+    (r"(?:will you|do you|asks whether).{0,80}(?:require|need).{0,40}(?:cpt|opt|sponsorship)",
+     "unclear", "Application disclosure question; no policy stated."),
     # Explicit CPT acceptance settles the employer side even when the same
     # posting says it will not sponsor a new visa.
     (r"f-1 students? on cpt|accept(?:s|ed)? cpt|"
