@@ -11,14 +11,30 @@ from .models import Opportunity, StudentProfile, Verdict, VerdictStatus
 
 # Work-authorization language taxonomy: phrase pattern -> interpretation.
 AUTHORIZATION_TAXONOMY: list[tuple[str, str, str]] = [
-    (r"u\.?s\.? citizen|security clearance|permanent work authorization",
+    # Hard stops first: these override any generic sponsorship/CPT wording.
+    (r"u\.?s\.? citizens?|green card|permanent residents?|"
+     r"permanent work authorization|security clearance|"
+     r"u\.?s\.? persons?|itar|export.control|"
+     r"(?:do not|does not|will not|unable to|no) (?:offer |provide )?"
+     r"(?:visa sponsorship,? )?(?:cpt|opt)|"
+     r"unable to provide employment sponsorship to students on f-1",
      "citizenship_required", "Hard ineligible for F-1 students."),
-    (r"will not sponsor|do not sponsor|no sponsorship",
+    # Explicit CPT acceptance settles the employer side even when the same
+    # posting says it will not sponsor a new visa.
+    (r"f-1 students? on cpt|accept(?:s|ed)? cpt|"
+     r"international students?.{0,80}cpt|"
+     r"(?:join|eligible|approved).{0,40}(?:with|for) cpt|"
+     r"need to obtain a ['\"]?cpt",
+     "cpt_required", "Employer/program explicitly accepts CPT; "
+                     "confirm authorization with DSO."),
+    (r"will not sponsor|do not sponsor|no sponsorship|"
+     r"ineligible for visa sponsorship",
      "unclear", "Often means no H-1B sponsorship; CPT is authorized by the "
                 "university, but some employers mean no CPT either. Ask."),
     (r"authorized to work in the (us|united states)",
      "unclear", "CPT may satisfy this for the internship itself. Confirm."),
-    (r"now or in the future require sponsorship",
+    (r"now or in the future require sponsorship|"
+     r"need sponsorship at any point in the future",
      "unclear", "Answer depends on role and plans; disclose F-1/CPT to the "
                 "recruiter instead of auto-answering."),
     (r"cpt|curricular practical training",
@@ -92,7 +108,11 @@ def evaluate(profile: StudentProfile, opp: Opportunity) -> Verdict:
             f"({opp.authorization}): ask the organizer whether F-1 "
             "students may participate and whether CPT is required, "
             "and confirm with your DSO.")
-    if opp.type == "internship" and profile.visa == "F-1":
+    if opp.authorization == "cpt_required":
+        reasons.append(
+            "Employer/program accepts the CPT path; eligible conditional "
+            "on DSO authorization, timing, and course enrollment.")
+    elif opp.type == "internship" and profile.visa == "F-1":
         questions.append(
             "Internship on F-1 generally needs CPT authorization before "
             "starting; confirm timing and course enrollment with your DSO.")

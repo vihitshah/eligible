@@ -1,6 +1,6 @@
 {
   "profile": "UCLA CS freshman, class of 2030, F-1",
-  "count": 20,
+  "count": 32,
   "entries": [
     {
       "id": "jane-street-fttp-new-york",
@@ -421,6 +421,258 @@
       "label_reason": "No 2027 STEP posting.",
       "labeled_at": "2026-12-30",
       "source_last_verified": "2026-12-30"
+    },
+    {
+      "id": "preference-model-research-fellow",
+      "organization": "Preference Model",
+      "program": "Research Fellow, Alignment & Safety",
+      "type": "fellowship",
+      "official_url": "https://jobs.ashbyhq.com/Preference-Model/07bb70fd-6851-4991-9f09-266a4eb44fa4/application?embed=true",
+      "status": "open",
+      "fields": {
+        "deadline": "not_stated",
+        "eligibility": "Undergraduates / masters students with strong research background",
+        "authorization": "cpt_required"
+      },
+      "evidence": {
+        "eligibility": "Undergraduates / masters students with strong research background",
+        "authorization": "You must be authorized to work in the US. F-1 students on CPT or OPT are welcome. We will not sponsor new visas for the fellowship."
+      },
+      "expected_verdict_for_profile": "eligible",
+      "label_reason": "Explicit F-1 CPT welcome settles employer side despite no new-visa sponsorship; DSO CPT confirmation still required.",
+      "labeled_at": "2026-12-31",
+      "source_last_verified": "2026-12-31"
+    },
+    {
+      "id": "house-ai-software-engineer-intern",
+      "organization": "House AI",
+      "program": "Software Engineer Intern",
+      "type": "internship",
+      "official_url": "https://www.houseaiapp.com/careers/software-engineer-intern",
+      "status": "open",
+      "fields": {
+        "deadline": "2027-04-15",
+        "eligibility": "Current study in computer science, software engineering, data science or a related field",
+        "authorization": "cpt_required"
+      },
+      "evidence": {
+        "eligibility": "Current study in computer science, software engineering, data science or a related field",
+        "authorization": "International students in the US can join with CPT or regular OPT approved by their school."
+      },
+      "expected_verdict_for_profile": "eligible",
+      "label_reason": "Explicit school-approved CPT path; no class/graduation exclusion. Dates/pay are fit issues, not eligibility.",
+      "labeled_at": "2026-12-31",
+      "source_last_verified": "2026-12-31"
+    },
+    {
+      "id": "ucla-ipam-rips-2027-los-angeles",
+      "organization": "UCLA IPAM",
+      "program": "RIPS 2027 Los Angeles",
+      "type": "research",
+      "official_url": "https://www.ipam.ucla.edu/programs/student-research-programs/research-in-industrial-projects-for-students-rips-2027-los-angeles?tab=faq",
+      "status": "open",
+      "fields": {
+        "deadline": "not_stated",
+        "eligibility": "Enrolled in or have just completed an undergraduate degree",
+        "authorization": "cpt_required"
+      },
+      "evidence": {
+        "eligibility": "Enrolled in or have just completed an undergraduate degree",
+        "authorization": "International students are eligible to apply for RIPS-LA; selected F-1 students will most likely need to obtain a CPT through their home university."
+      },
+      "expected_verdict_for_profile": "eligible",
+      "label_reason": "International/F-1 eligibility and CPT path explicit; competitiveness does not change eligibility.",
+      "labeled_at": "2026-12-31",
+      "source_last_verified": "2026-12-31"
+    },
+    {
+      "id": "zintrox-software-engineering-intern-summer-2027",
+      "organization": "Zintrox",
+      "program": "Software Engineering Intern, Summer 2027",
+      "type": "internship",
+      "official_url": "https://zintrox.com/en/careers/students/",
+      "status": "open",
+      "fields": {
+        "deadline": "not_stated",
+        "eligibility": "Studying for an associate, bachelor's, or master's degree, or graduated within previous 12 months",
+        "authorization": "cpt_required"
+      },
+      "evidence": {
+        "eligibility": "Studying for an associate, bachelor's, or master's degree, or graduated within previous 12 months",
+        "authorization": "We accept CPT and OPT. We don't sponsor visas."
+      },
+      "expected_verdict_for_profile": "eligible",
+      "label_reason": "Explicit CPT acceptance outranks generic no-sponsorship language.",
+      "labeled_at": "2026-12-31",
+      "source_last_verified": "2026-12-31"
+    },
+    {
+      "id": "mfa-boston-pathways-summer-2027",
+      "organization": "Museum of Fine Arts, Boston",
+      "program": "MFA Pathways Summer 2027",
+      "type": "internship",
+      "official_url": "https://www.mfa.org/working-at-the-mfa/internships",
+      "status": "watch",
+      "fields": {
+        "deadline": "Applications 2027-02-05 to 2027-03-12",
+        "eligibility": "Undergraduate/graduate students who have completed first year and remain enrolled",
+        "authorization": "cpt_required"
+      },
+      "evidence": {
+        "eligibility": "Undergraduate/graduate students who have completed first year and remain enrolled",
+        "authorization": "International students who are eligible and approved for CPT/OPT work for pay in the United States are eligible."
+      },
+      "expected_verdict_for_profile": "eligible",
+      "label_reason": "Profile completes first year by Summer 2027 and CPT/OPT path is explicit; window not yet open.",
+      "labeled_at": "2026-12-31",
+      "source_last_verified": "2026-12-31"
+    },
+    {
+      "id": "spacex-intern-program",
+      "organization": "SpaceX",
+      "program": "Intern Program",
+      "type": "internship",
+      "official_url": "https://www.spacex.com/internships",
+      "status": "open",
+      "fields": {
+        "deadline": "not_stated",
+        "eligibility": "Currently enrolled at a four-year accredited university",
+        "authorization": "citizenship_required"
+      },
+      "evidence": {
+        "eligibility": "Currently enrolled at a four-year accredited university",
+        "authorization": "You must be a U.S. citizen, lawful permanent resident, protected individual, or eligible for required State Department authorizations; SpaceX is unable to provide employment sponsorship to students on F-1 visa status."
+      },
+      "expected_verdict_for_profile": "ineligible",
+      "label_reason": "Explicit F-1 sponsorship exclusion and citizenship/permanent-status requirement.",
+      "labeled_at": "2026-12-31",
+      "source_last_verified": "2026-12-31"
+    },
+    {
+      "id": "gdms-full-stack-software-engineering-intern-summer-2027",
+      "organization": "General Dynamics Mission Systems",
+      "program": "Full-Stack Software Engineering Intern, Summer 2027",
+      "type": "internship",
+      "official_url": "https://gdmissionsystems.com/careers/full-stack-software-engineering-intern-summer-2027-scottsdale-az-us-2026-75970-opportunity",
+      "status": "open",
+      "fields": {
+        "deadline": "Open until filled",
+        "eligibility": "Enrolled in CS, Software Engineering, Computer Engineering, Information Systems, or related accredited degree",
+        "authorization": "citizenship_required"
+      },
+      "evidence": {
+        "eligibility": "Enrolled in CS, Software Engineering, Computer Engineering, Information Systems, or related accredited degree",
+        "authorization": "Due to the nature of work performed within our facilities, U.S. citizenship is required."
+      },
+      "expected_verdict_for_profile": "ineligible",
+      "label_reason": "Citizenship independently mandatory; clearance preference is not needed for verdict.",
+      "labeled_at": "2026-12-31",
+      "source_last_verified": "2026-12-31"
+    },
+    {
+      "id": "bae-c4isr-software-engineering-intern-summer-2027",
+      "organization": "BAE Systems",
+      "program": "C4ISR Software Engineering Intern, Summer 2027",
+      "type": "internship",
+      "official_url": "https://jobs.baesystems.com/global/en/job/131375BR/C4ISR-Software-Engineering-Intern-Summer-2027-Onsite",
+      "status": "open",
+      "fields": {
+        "deadline": "Open until filled or qualified pool identified",
+        "eligibility": "Entering sophomore, junior, or senior year",
+        "authorization": "citizenship_required"
+      },
+      "evidence": {
+        "eligibility": "Entering sophomore, junior, or senior year",
+        "authorization": "U.S. Citizenship Required: Yes; must be eligible for a US DoW security clearance."
+      },
+      "expected_verdict_for_profile": "ineligible",
+      "label_reason": "Profile enters sophomore year in Summer 2027, but citizenship/clearance requirement is hard exclusion.",
+      "labeled_at": "2026-12-31",
+      "source_last_verified": "2026-12-31"
+    },
+    {
+      "id": "viget-software-developer-intern-2027",
+      "organization": "Viget",
+      "program": "Software Developer Intern (2027)",
+      "type": "internship",
+      "official_url": "https://jobs.lever.co/viget/b18cc87d-fca2-485a-a0f2-ad6197db63f2/apply",
+      "status": "open",
+      "fields": {
+        "deadline": "not_stated",
+        "eligibility": "Significant coursework in computer science; major not required",
+        "authorization": "citizenship_required"
+      },
+      "evidence": {
+        "eligibility": "Significant coursework in computer science; major not required",
+        "authorization": "We are only able to evaluate US citizens and green card holders/permanent residents. We do not offer visa sponsorship, CPT, or OPT."
+      },
+      "expected_verdict_for_profile": "ineligible",
+      "label_reason": "No-sponsorship language explicitly includes no CPT/OPT, so it is hard ineligible rather than unclear.",
+      "labeled_at": "2026-12-31",
+      "source_last_verified": "2026-12-31"
+    },
+    {
+      "id": "first-resonance-software-engineering-intern-platform-summer-2027",
+      "organization": "First Resonance",
+      "program": "Software Engineering Intern, Platform (Summer 2027)",
+      "type": "internship",
+      "official_url": "https://jobs.ashbyhq.com/first-resonance/0c88b508-432d-442d-aa5f-486e08aaf5a7/application",
+      "status": "open",
+      "fields": {
+        "deadline": "not_stated",
+        "eligibility": "Pursuing bachelor's/master's in CS, Computer Engineering or related field and returning to school after Summer 2027",
+        "authorization": "citizenship_required"
+      },
+      "evidence": {
+        "eligibility": "Pursuing bachelor's/master's in CS, Computer Engineering or related field and returning to school after Summer 2027",
+        "authorization": "Applicants must be U.S. persons: U.S. citizens, U.S. lawful permanent residents, or individuals granted asylum or refugee status."
+      },
+      "expected_verdict_for_profile": "ineligible",
+      "label_reason": "Export-control U.S.-person definition excludes F-1 students regardless of CPT.",
+      "labeled_at": "2026-12-31",
+      "source_last_verified": "2026-12-31"
+    },
+    {
+      "id": "minitab-software-engineering-intern",
+      "organization": "Minitab",
+      "program": "Software Engineering Intern",
+      "type": "internship",
+      "official_url": "https://job-boards.greenhouse.io/minitab/jobs/8200708003",
+      "status": "open",
+      "fields": {
+        "deadline": "not_stated",
+        "eligibility": "No class-year, graduation-window, or degree restriction stated",
+        "authorization": "unclear"
+      },
+      "evidence": {
+        "eligibility": "No class-year, graduation-window, or degree restriction stated",
+        "authorization": "This position is ineligible for visa sponsorship; applicants must not require sponsorship now or in the future. Form separately asks whether applicant will require academic OPT/CPT."
+      },
+      "expected_verdict_for_profile": "unclear",
+      "label_reason": "CPT is university-authorized, but employer does not state whether CPT answer disqualifies; ask directly.",
+      "labeled_at": "2026-12-31",
+      "source_last_verified": "2026-12-31"
+    },
+    {
+      "id": "belvedere-trading-software-engineer-intern-summer-2027",
+      "organization": "Belvedere Trading",
+      "program": "Software Engineer Intern, Summer 2027",
+      "type": "internship",
+      "official_url": "https://jobs.lever.co/belvederetrading/10746b3d-1760-4573-9b63-b93f5a5e4fc0/apply",
+      "status": "open",
+      "fields": {
+        "deadline": "not_stated",
+        "eligibility": "Graduation-date options include Spring 2030",
+        "authorization": "unclear"
+      },
+      "evidence": {
+        "eligibility": "Graduation-date options include Spring 2030",
+        "authorization": "Will you need sponsorship at any point in the future to maintain lawful employment in the United States (including CPT and OPT)?"
+      },
+      "expected_verdict_for_profile": "unclear",
+      "label_reason": "Disclosure question groups CPT/OPT under sponsorship but states no acceptance/rejection policy.",
+      "labeled_at": "2026-12-31",
+      "source_last_verified": "2026-12-31"
     }
   ]
 }

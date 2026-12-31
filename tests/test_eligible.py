@@ -86,27 +86,53 @@ class TaxonomyTests(unittest.TestCase):
         flag, _ = classify_authorization_language("Join our summer program!")
         self.assertEqual(flag, "not_stated")
 
+    def test_explicit_cpt_welcome_outranks_no_sponsorship(self):
+        flag, _ = classify_authorization_language(
+            "F-1 students on CPT or OPT are welcome. "
+            "We will not sponsor new visas.")
+        self.assertEqual(flag, "cpt_required")
+
+    def test_no_cpt_is_hard_stop(self):
+        flag, _ = classify_authorization_language(
+            "We do not offer visa sponsorship, CPT, or OPT.")
+        self.assertEqual(flag, "citizenship_required")
+
+    def test_us_person_export_control_is_hard_stop(self):
+        flag, _ = classify_authorization_language(
+            "Applicants must be U.S. persons under ITAR export controls.")
+        self.assertEqual(flag, "citizenship_required")
+
 
 if __name__ == "__main__":
     unittest.main()
 
 
 class GoldenSetTests(unittest.TestCase):
-    def test_golden_has_20_labeled_entries(self):
+    def test_golden_has_32_labeled_entries(self):
         from eligible.eval import load_golden, verdict_distribution
         golden = load_golden()
-        self.assertEqual(golden["count"], 20)
+        self.assertEqual(golden["count"], 32)
         self.assertTrue(all(e["label_reason"] for e in golden["entries"]))
         dist = verdict_distribution(golden)
-        self.assertEqual(dist["unclear"] + dist["ineligible"], 20)
+        self.assertEqual(dist["eligible"], 5)
+        self.assertEqual(dist["unclear"], 12)
+        self.assertEqual(dist["ineligible"], 15)
 
     def test_rules_agree_with_golden_labels(self):
         from eligible.eval import load_golden, score_verdicts
+        from eligible.models import Opportunity
         golden = load_golden()
-        catalog = load_catalog()
         predicted = {}
         for entry in golden["entries"]:
-            opp = next(o for o in catalog if o.organization == entry["organization"] and o.program == entry["program"])
+            fields = entry["fields"]
+            opp = Opportunity(
+                organization=entry["organization"],
+                program=entry["program"], type=entry["type"],
+                official_url=entry["official_url"], status=entry["status"],
+                deadline=fields["deadline"],
+                eligibility=fields["eligibility"],
+                authorization=fields["authorization"],
+                last_verified=entry["source_last_verified"])
             predicted[entry["id"]] = evaluate(PROFILE, opp).status.value
         result = score_verdicts(predicted, golden)
         self.assertEqual(result["accuracy"], 1.0)
